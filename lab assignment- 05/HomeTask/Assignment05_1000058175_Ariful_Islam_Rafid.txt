@@ -1,0 +1,240 @@
+//task01
+
+
+import java.util.Scanner;
+
+public class hometask01 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Message: ");
+        String s = sc.nextLine();
+
+        int max = 0;
+
+        for(int i = 0; i < s.length()-1; i++) {
+            char ch1 = s.charAt(i);
+            char ch2 = s.charAt(i+1);
+
+            if(ch1 >= '0' && ch1 <= '9' && ch2 >= '0' && ch2 <= '9') {
+                int num = (ch1-'0')*10 + (ch2-'0');
+
+                if(num > max) {
+                    max = num;
+                }
+            }
+        }
+
+        System.out.println("2-Digit PIN: " + max);
+    }
+}
+
+
+//task02
+
+
+import java.util.Scanner;
+
+public class hometask02 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String s = sc.nextLine();
+
+        String vowels = "";
+
+        for(int i = s.length()-1; i >= 0; i--) {
+            char ch = s.charAt(i);
+
+            if(ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u' ||
+               ch=='A' || ch=='E' || ch=='I' || ch=='O' || ch=='U') {
+                vowels += ch;
+            }
+        }
+
+        String result = "";
+        int j = 0;
+
+        for(int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            if(ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u' ||
+               ch=='A' || ch=='E' || ch=='I' || ch=='O' || ch=='U') {
+
+                result += vowels.charAt(j);
+                j++;
+            }
+            else {
+                result += ch;
+            }
+        }
+
+        System.out.println(result);
+    }
+}
+
+
+//task03
+
+
+import java.util.Scanner;
+
+public class hometask03 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String largest = "";
+        int max = 0;
+        int power = 0;
+
+        System.out.println("Names of the spells:");
+
+        while(true) {
+            String s = sc.nextLine();
+
+            if(s.equals("stop")) {
+                break;
+            }
+
+            String spell = "";
+            int sum = 0;
+
+            for(int i = 0; i < s.length(); i++) {
+                char ch = s.charAt(i);
+
+                if((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+
+                    if(ch >= 'a' && ch <= 'z') {
+                        ch = (char)(ch - 32);
+                    }
+
+                    spell += ch;
+                    sum += ch;
+                }
+            }
+
+            if(spell.length() > max) {
+                max = spell.length();
+                largest = spell;
+                power = sum;
+            }
+        }
+
+        System.out.println("Largest Spell : " + largest);
+        System.out.println("Power Level : " + power);
+    }
+}
+
+//task04
+
+
+import java.util.Scanner;
+
+public class hometask04 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Fan Message: ");
+        String s = sc.nextLine();
+
+        String msg = "";
+
+        for(int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            if(ch >= 'a' && ch <= 'z') {
+                ch = (char)(ch - 32);
+            }
+
+            msg += ch;
+        }
+
+        int madrid = 0;
+        int bayern = 0;
+
+        boolean close = false;
+        boolean destroy = false;
+
+        for(int i = 0; i <= msg.length()-6; i++) {
+            if(msg.charAt(i)=='M' && msg.charAt(i+1)=='A' &&
+               msg.charAt(i+2)=='D' && msg.charAt(i+3)=='R' &&
+               msg.charAt(i+4)=='I' && msg.charAt(i+5)=='D') {
+                madrid++;
+            }
+        }
+
+        for(int i = 0; i <= msg.length()-6; i++) {
+            if(msg.charAt(i)=='B' && msg.charAt(i+1)=='A' &&
+               msg.charAt(i+2)=='Y' && msg.charAt(i+3)=='E' &&
+               msg.charAt(i+4)=='R' && msg.charAt(i+5)=='N') {
+                bayern++;
+            }
+        }
+
+        for(int i = 0; i <= msg.length()-5; i++) {
+            if(msg.charAt(i)=='C' && msg.charAt(i+1)=='L' &&
+               msg.charAt(i+2)=='O' && msg.charAt(i+3)=='S' &&
+               msg.charAt(i+4)=='E') {
+                close = true;
+            }
+        }
+
+        for(int i = 0; i <= msg.length()-7; i++) {
+            if(msg.charAt(i)=='D' && msg.charAt(i+1)=='E' &&
+               msg.charAt(i+2)=='S' && msg.charAt(i+3)=='T' &&
+               msg.charAt(i+4)=='R' && msg.charAt(i+5)=='O' &&
+               msg.charAt(i+6)=='Y') {
+                destroy = true;
+            }
+        }
+
+        if(madrid > bayern) {
+            System.out.println("Madrid Supporter");
+        }
+        else if(bayern > madrid) {
+            System.out.println("Bayern Supporter");
+        }
+        else {
+            System.out.println("Neutral");
+        }
+
+        if(close) {
+            System.out.println("Fan expect a close match");
+        }
+        else if(destroy) {
+            System.out.println("Fan expects a dominating victory!");
+        }
+        else {
+            System.out.println("Hard to read the fan sentiment");
+        }
+    }
+}
+
+//task05
+
+
+import java.util.Scanner;
+
+public class hometask05 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a sentence: ");
+        String s = sc.nextLine();
+
+        int i = s.length()-1;
+        int count = 0;
+
+        while(i >= 0 && s.charAt(i)==' ') {
+            i--;
+        }
+
+        while(i >= 0 && s.charAt(i)!=' ') {
+            count++;
+            i--;
+        }
+
+        System.out.println(count);
+    }
+}
