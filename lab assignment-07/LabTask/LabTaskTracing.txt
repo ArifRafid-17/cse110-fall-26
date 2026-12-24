@@ -1,0 +1,11 @@
+Starting soon...
+F1 begins
+F2 begins
+F3 begins
+104
+F3 ends soon
+30
+F2 ends
+F1 ends soon
+100 from F1
+The End
